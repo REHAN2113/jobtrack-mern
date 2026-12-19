@@ -1,12 +1,14 @@
-import Navbar from "./components/Navbar";
-import "./App.css";
+import Navbar from './components/Navbar'
+import Dashboard from './pages/Dashboard'
+import './App.css'
 
 function App() {
   return (
-    <div>
+    <>
       <Navbar />
-    </div>
-  );
+      <Dashboard />
+    </>
+  )
 }
 
-export default App;
+export default App

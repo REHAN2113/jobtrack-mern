@@ -1,0 +1,36 @@
+.dashboard {
+  padding: 2rem;
+}
+
+.dashboard__title {
+  margin: 0 0 1.5rem;
+  color: #1f2937;
+  font-size: 1.75rem;
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-card {
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.dashboard-card__label {
+  margin: 0 0 0.75rem;
+  color: #4b5563;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.dashboard-card__value {
+  margin: 0;
+  color: #1f2937;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
