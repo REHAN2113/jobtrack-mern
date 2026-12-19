@@ -1,67 +1,60 @@
 import { useState } from 'react'
 import './AddApplicationForm.css'
 
+const emptyForm = {
+  companyName: '',
+  jobRole: '',
+  applicationDate: '',
+  status: '',
+  jobLink: '',
+}
+
 function AddApplicationForm({ addApplication }) {
-
-  const [formData, setFormData] = useState({
-    companyName: '',
-    jobRole: '',
-    applicationDate: '',
-    status: '',
-    jobLink: ''
-  })
-
+  const [formData, setFormData] = useState({ ...emptyForm })
   const [message, setMessage] = useState('')
+  const [messageType, setMessageType] = useState('')
 
-  function handleChange(e) {
+  function handleChange(event) {
+    const { name, value } = event.target
 
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
-
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }))
     setMessage('')
+    setMessageType('')
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(event) {
+    event.preventDefault()
 
-    e.preventDefault()
-
-    if (!formData.companyName.trim() ||
-        !formData.jobRole.trim()) {
+    if (!formData.companyName.trim() || !formData.jobRole.trim()) {
       setMessage('Please enter valid details.')
+      setMessageType('error')
       return
     }
 
-    addApplication(formData)
-
-    setFormData({
-      companyName: '',
-      jobRole: '',
-      applicationDate: '',
-      status: '',
-      jobLink: ''
-    })
-
-    setMessage('Application added successfully!')
+    try {
+      await addApplication(formData)
+      setFormData({ ...emptyForm })
+      setMessage('Application added successfully!')
+      setMessageType('success')
+    } catch (error) {
+      console.error('Error adding application:', error)
+      setMessage('Could not add the application. Please try again.')
+      setMessageType('error')
+    }
   }
 
   return (
     <section className="add-application">
+      <h2 className="add-application__title">Add Application</h2>
 
-      <h2 className="add-application__title">
-        Add Application
-      </h2>
-
-      <form
-        className="application-form"
-        onSubmit={handleSubmit}
-      >
-
+      <form className="application-form" onSubmit={handleSubmit}>
         <div className="application-form__field">
-          <label>Company Name</label>
-
+          <label htmlFor="companyName">Company Name</label>
           <input
+            id="companyName"
             type="text"
             name="companyName"
             value={formData.companyName}
@@ -71,9 +64,9 @@ function AddApplicationForm({ addApplication }) {
         </div>
 
         <div className="application-form__field">
-          <label>Job Role</label>
-
+          <label htmlFor="jobRole">Job Role</label>
           <input
+            id="jobRole"
             type="text"
             name="jobRole"
             value={formData.jobRole}
@@ -83,9 +76,9 @@ function AddApplicationForm({ addApplication }) {
         </div>
 
         <div className="application-form__field">
-          <label>Application Date</label>
-
+          <label htmlFor="applicationDate">Application Date</label>
           <input
+            id="applicationDate"
             type="date"
             name="applicationDate"
             value={formData.applicationDate}
@@ -95,9 +88,9 @@ function AddApplicationForm({ addApplication }) {
         </div>
 
         <div className="application-form__field">
-          <label>Status</label>
-
+          <label htmlFor="status">Status</label>
           <select
+            id="status"
             name="status"
             value={formData.status}
             onChange={handleChange}
@@ -112,9 +105,9 @@ function AddApplicationForm({ addApplication }) {
         </div>
 
         <div className="application-form__field">
-          <label>Job Link (Optional)</label>
-
+          <label htmlFor="jobLink">Job Link (Optional)</label>
           <input
+            id="jobLink"
             type="url"
             name="jobLink"
             value={formData.jobLink}
@@ -122,19 +115,19 @@ function AddApplicationForm({ addApplication }) {
           />
         </div>
 
-        <button
-          className="application-form__button"
-          type="submit"
-        >
+        <button className="application-form__button" type="submit">
           Add Application
         </button>
 
-        <p className="application-form__message">
-          {message}
-        </p>
-
+        {message && (
+          <p
+            className={`application-form__message application-form__message--${messageType}`}
+            role={messageType === 'error' ? 'alert' : 'status'}
+          >
+            {message}
+          </p>
+        )}
       </form>
-
     </section>
   )
 }

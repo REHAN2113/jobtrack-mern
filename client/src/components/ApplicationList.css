@@ -7,6 +7,11 @@
   color: #1f2937;
 }
 
+.application-list__message {
+  margin: 0 0 1rem;
+  color: #b91c1c;
+}
+
 .application-list__table-wrapper {
   overflow-x: auto;
   background: #ffffff;
@@ -16,7 +21,7 @@
 
 .application-list__table {
   width: 100%;
-  min-width: 600px;
+  min-width: 720px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -34,4 +39,54 @@
 
 .application-list__table tbody tr:last-child td {
   border-bottom: 0;
+}
+
+.application-list__actions {
+  white-space: nowrap;
+}
+
+.application-list__button {
+  margin-right: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  color: #1f2937;
+  background: #e5e7eb;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.application-list__button--delete {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.application-list__button--save {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.application-edit-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.application-edit-form__field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.application-edit-form__field input,
+.application-edit-form__field select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+.application-edit-form__actions {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
 }
