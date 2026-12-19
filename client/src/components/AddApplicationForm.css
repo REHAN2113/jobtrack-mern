@@ -1,0 +1,56 @@
+.add-application {
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.add-application__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
+}
+
+.application-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.application-form__field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.application-form__field label {
+  font-weight: 600;
+}
+
+.application-form__field input,
+.application-form__field select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+.application-form__error {
+  min-height: 1em;
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+.application-form__button {
+  padding: 0.7rem 1rem;
+  color: #ffffff;
+  background: #2563eb;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.application-form__message {
+  margin: 0;
+  color: #166534;
+}

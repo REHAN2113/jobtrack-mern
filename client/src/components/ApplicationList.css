@@ -1,0 +1,37 @@
+.application-list {
+  margin: 2rem;
+}
+
+.application-list__title {
+  margin: 0 0 1rem;
+  color: #1f2937;
+}
+
+.application-list__table-wrapper {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.application-list__table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.application-list__table th,
+.application-list__table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.application-list__table th {
+  color: #4b5563;
+  background: #f9fafb;
+}
+
+.application-list__table tbody tr:last-child td {
+  border-bottom: 0;
+}
