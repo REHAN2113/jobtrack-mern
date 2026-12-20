@@ -6,9 +6,9 @@ const connectDB = require('./config/db')
 const applicationRoutes = require('./routes/Routes')
 const app = express()
 app.use(express.json())
-app.use('/api/applications', applicationRoutes)
-app.use(cors())
 
+app.use(cors())
+app.use('/api/applications', applicationRoutes)
 
 app.get('/', (req, res) => {
   res.send('JobTrack Backend is Running!')
